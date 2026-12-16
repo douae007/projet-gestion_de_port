@@ -21,9 +21,9 @@ public class Quai {
                 NiveauRisque risqueMax, TypeNavire premier, TypeNavire... autres)
             throws DonneeInvalideException {
 
-        if (longueurMax <= 0) throw new DonneeInvalideException("longueur invalide", "longueurMax"); // throw new : lance l'exception
-        if (profondeur <= 0)  throw new DonneeInvalideException("profondeur invalide", "profondeur");
-        if (tarifHoraire < 0) throw new DonneeInvalideException("tarif invalide", "tarifHoraire");
+        if (longueurMax <= 0) throw new DonneeInvalideException("longueurMax", "longueur invalide"); // throw new : lance l'exception
+        if (profondeur <= 0)  throw new DonneeInvalideException("profondeur", "profondeur invalide");
+        if (tarifHoraire < 0) throw new DonneeInvalideException("tarifHoraire", "tarif invalide");
 
         this.numero = numero;
         this.longueurMax = longueurMax;

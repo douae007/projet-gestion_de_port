@@ -1,12 +1,16 @@
 package port;
 
 public class DonneeInvalideException extends portException {
-    private final String champ; // champ : nom du champ fautif
+    private static final long serialVersionUID = 1L;
+    private final String champ; // nom du champ invalide
 
-    public DonneeInvalideException(String message, String champ) {
-        super(message + " (" + champ + ")");
+    public DonneeInvalideException(String champ, String message) {
+        super(message + " (" + champ + ")"); // super() : envoie le message à portException
         this.champ = champ;
     }
 
-    public String getChamp() { return champ; } // getChamp : renvoie le champ fautif
+    // getChamp() : renvoie le champ fautif
+    public String getChamp() {
+        return champ;
+    }
 }
