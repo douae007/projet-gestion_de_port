@@ -20,7 +20,7 @@ public class Escale {
     public Navire getNavire() { return navire; } // renvoie le vrai navire (avant : null)
 
     // Démarre l'escale sur le quai ; accueillir peut lancer une exception
-    public void demarrer(Quai quai, int heure) throws portException {
+    public void demarrer(Quai quai, int heure) throws PortException {
         quai.accueillir(this); // accueillir : occupe le quai ou lance une exception
         this.quai = quai;
         this.heureDebut = heure;

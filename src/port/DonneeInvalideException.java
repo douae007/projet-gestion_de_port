@@ -1,10 +1,19 @@
 package port;
 
-public class DonneeInvalideException extends portException {
+public class DonneeInvalideException extends PortException {
+    private static final long serialVersionUID = 1L;
+
     private final String champ; // champ : nom du champ fautif
 
-    public DonneeInvalideException(String message, String champ) {
+    // Ordre à respecter partout : le champ d'abord, le message ensuite
+    public DonneeInvalideException(String champ, String message) {
         super(message + " (" + champ + ")");
+        this.champ = champ;
+    }
+
+    // cause : l'erreur d'origine, par exemple NumberFormatException (formulaire, CSV)
+    public DonneeInvalideException(String champ, String message, Throwable cause) {
+        super(message + " (" + champ + ")", cause);
         this.champ = champ;
     }
 
