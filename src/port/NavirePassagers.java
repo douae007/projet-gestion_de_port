@@ -1,6 +1,7 @@
 package port;
 
 public final class NavirePassagers extends Navire {
+    private static final long serialVersionUID = 1L;
 
     private int nombrePassagers;
 

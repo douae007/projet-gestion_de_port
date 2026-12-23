@@ -1,6 +1,7 @@
 package port;
 
 public class NavirePeche extends Navire {
+    private static final long serialVersionUID = 1L;
 
     private double captureTonnes;
 

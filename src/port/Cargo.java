@@ -1,6 +1,7 @@
 package port;
 
 public class Cargo extends Navire {
+    private static final long serialVersionUID = 1L;
 
     private int nombreConteneurs;
 

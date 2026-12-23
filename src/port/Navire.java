@@ -1,9 +1,13 @@
 package port;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 
-public abstract class Navire {
+// Comparable : ordre naturel des navires ; Serializable : peut être écrit dans un fichier
+public abstract class Navire implements Comparable<Navire>, Serializable {
+    private static final long serialVersionUID = 1L; // numéro de version de la classe pour la sérialisation
+
     private static int nombreNavires = 0;
     private final String imo; 
     private String nom;
@@ -62,6 +66,11 @@ public abstract class Navire {
         return imo;
     }
 
+    // getId : identifiant unique du navire, son numéro OMI
+    public String getId() {
+        return imo;
+    }
+
     public String getNom() {
         return nom;
     }
@@ -88,6 +97,12 @@ public abstract class Navire {
     @Override
     public int hashCode() {
         return Objects.hash(imo);
+    }
+
+    // compareTo : ordre par OMI, cohérent avec equals (0 seulement si même OMI)
+    @Override
+    public int compareTo(Navire autre) {
+        return imo.compareTo(autre.imo);
     }
 
     @Override
