@@ -1,0 +1,17 @@
+.carte {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 1.5;
+}
+.carte-libre {
+    -fx-background-color: #e6f4ea;
+    -fx-border-color: #34a853;
+}
+.carte-occupe {
+    -fx-background-color: #fdecea;
+    -fx-border-color: #d93025;
+}
+.carte-titre {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}

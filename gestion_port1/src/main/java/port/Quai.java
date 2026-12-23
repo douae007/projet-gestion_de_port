@@ -1,10 +1,15 @@
 package port;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.Objects;
 import java.util.Set;
 
-public class Quai {
+// implements : Quai peut être sauvegardé (Serializable) et possède un identifiant entier (Identifiable<Integer>)
+public class Quai implements Serializable, Identifiable<Integer> {
+    private static final long serialVersionUID = 1L; // version de la classe pour la sérialisation
+
     // static final : constante partagée par tous les quais (marge sous la quille)
     public static final double PIED_DE_PILOTE = 1.0;
 
@@ -21,7 +26,8 @@ public class Quai {
                 NiveauRisque risqueMax, TypeNavire premier, TypeNavire... autres)
             throws DonneeInvalideException {
 
-        if (longueurMax <= 0) throw new DonneeInvalideException("longueurMax", "longueur invalide"); // throw new : lance l'exception
+        // throw new : lance l'exception (ordre des paramètres : champ, message)
+        if (longueurMax <= 0) throw new DonneeInvalideException("longueurMax", "longueur invalide");
         if (profondeur <= 0)  throw new DonneeInvalideException("profondeur", "profondeur invalide");
         if (tarifHoraire < 0) throw new DonneeInvalideException("tarifHoraire", "tarif invalide");
 
@@ -32,6 +38,10 @@ public class Quai {
         this.risqueMax = risqueMax;
         this.typesAcceptes = EnumSet.of(premier, autres); // EnumSet.of : crée un Set de types (premier garantit au moins un type)
     }
+
+    // getId : identifiant du quai = son numéro (autoboxing int -> Integer)
+    @Override
+    public Integer getId() { return numero; }
 
     // Getters (pas de setters pour numero, longueurMax, profondeur : ils sont final)
     public int getNumero() { return numero; }
@@ -96,4 +106,26 @@ public class Quai {
         escaleActuelle = null;            // le quai redevient libre
         return partante;
     }
-} // accolade finale de la classe
+
+    // equals : deux quais sont égaux s'ils ont le même numéro
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;                  // même objet en mémoire
+        if (!(o instanceof Quai)) return false;      // instanceof : vérifie que o est un Quai
+        return numero == ((Quai) o).numero;          // (Quai) o : convertit o en Quai pour lire son numéro
+    }
+
+    // hashCode : doit être cohérent avec equals (même champ : numero)
+    @Override
+    public int hashCode() {
+        return Objects.hash(numero); // Objects.hash : calcule un code à partir du numéro
+    }
+
+    // toString : texte affiché dans l'interface et les tests
+    @Override
+    public String toString() {
+        return String.format("Quai %d (%s, max %.0f m, prof. %.1f m, %.0f/h, risque max %s, %s)",
+                numero, typesAcceptes, longueurMax, profondeur, tarifHoraire, risqueMax,
+                estLibre() ? "libre" : "occupé"); // String.format : formate le texte ; ?: choisit "libre" ou "occupé"
+    }
+}
