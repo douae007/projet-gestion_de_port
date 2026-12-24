@@ -1,0 +1,5 @@
+/target/
+/bin/
+/fichiers/journal.txt
+/fichiers/port.sauvegarde
+/fichiers/historique.csv
